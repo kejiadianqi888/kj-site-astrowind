@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://demo.sdkjdq.com/sitemap-index.xml
