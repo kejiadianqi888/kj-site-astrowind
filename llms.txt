@@ -1,0 +1,169 @@
+# 山东科嘉电气有限公司
+
+> 变频电源、调频调压电源、稳频稳压电源制造商。覆盖 50Hz/60Hz 频率电压转换、400Hz 中频电源、岸电电源、程控可编程电源、单相与三相变频电源、大功率非标定制。公司位于济南市章丘区世纪大道1617号，电话 / 微信 15820090586。
+
+本站共 2999 个产品页、2999 篇技术新闻，全部为静态 HTML，可按 URL 直接抓取；结构化数据见 JSON 接口。
+
+## 核心页面
+
+- [首页](https://demo.sdkjdq.com/)：产品线、应用领域与联系方式
+- [产品总览](https://demo.sdkjdq.com/products)：全部产品栏目与最新产品页
+- [新闻动态](https://demo.sdkjdq.com/news)：技术文章、选型指南与行业解析
+- [关于我们](https://demo.sdkjdq.com/about)：公司简介与生产能力
+- [联系我们](https://demo.sdkjdq.com/contact)：电话、微信二维码与地址
+- [数据索引](https://demo.sdkjdq.com/index)：全站页面索引、栏目索引、地域索引与数据接口
+
+## 产品栏目
+
+- [频率转换电源](https://demo.sdkjdq.com/products/category/freq-converter)：把市电 50Hz 与 60Hz 之间相互转换，或输出可设定的 45–65Hz 频率，用于进口设备在国内运行、出口产品按目标国电网测试。（816 个页面）
+- [400Hz 中频电源](https://demo.sdkjdq.com/products/category/midfreq)：输出 400Hz 中频电，覆盖航空地面供电、机载设备通电检查、军工与雷达配套等需要中频电源的场合。（378 个页面）
+- [岸电电源](https://demo.sdkjdq.com/products/category/shore-power)：把陆地 50Hz 电网转换为船舶用 60Hz（或双频）电源，供靠港船舶停泊期间替代辅机发电。（174 个页面）
+- [程控可编程电源](https://demo.sdkjdq.com/products/category/programmable)：频率、电压、升降速率可由面板或上位机设定，支持 RS485 / 以太网通讯，适合自动化测试台与流水线老化。（245 个页面）
+- [单相变频电源](https://demo.sdkjdq.com/products/category/single-phase)：单相输入单相输出的小功率机型，覆盖实验室、维修台、小型出口产品测试。（64 个页面）
+- [三相变频电源](https://demo.sdkjdq.com/products/category/three-phase)：三相输入三相输出，用于电机、泵阀、机床等三相负载的频率电压转换与测试供电。（110 个页面）
+- [稳频稳压电源](https://demo.sdkjdq.com/products/category/stabilizer)：抑制电网电压波动、频率漂移与谐波干扰，为精密仪器、检测设备与自动化产线提供稳定供电。（276 个页面）
+- [大功率与非标定制](https://demo.sdkjdq.com/products/category/high-power)：百 kVA 至 MW 级的大容量机组，以及按现场配电、接口、防护等级定制的非标电源方案。（182 个页面）
+- [行业专用电源](https://demo.sdkjdq.com/products/category/industry)：焊机测试、家电出口检验、数控机床、冶金轧机、医疗设备等行业的专用供电配置。（305 个页面）
+- [资料、配件与检修](https://demo.sdkjdq.com/products/category/parts-service)：说明书、接线图、日常保养、故障排查与备件更换等技术资料与售后支持。（58 个页面）
+- [选型、价格与厂家](https://demo.sdkjdq.com/products/category/buying-guide)：按负载与工况核算容量、比较配置差异、判断报价区间，避免选大浪费与选小带不动。（138 个页面）
+- [海外市场与英文关键词](https://demo.sdkjdq.com/products/category/global)：面向海外客户的英文产品页，覆盖 AC power source、frequency converter 等国际搜索习惯。（253 个页面）
+
+## 产品页（部分示例）
+
+- [三相480V400Hz中频电源](https://demo.sdkjdq.com/products/k0002)
+- [380V转220V变频电源一体机](https://demo.sdkjdq.com/products/k0003)
+- [可调频调压数字式变频电源](https://demo.sdkjdq.com/products/k0004)
+- [300kVA岸电电源](https://demo.sdkjdq.com/products/k0005)
+- [45-65Hz飞机地面电源](https://demo.sdkjdq.com/products/k0006)
+- [1MW岸电电源](https://demo.sdkjdq.com/products/k0007)
+- [30kVA可编程变频电源](https://demo.sdkjdq.com/products/k0008)
+- [50Hz转400Hz变频变压器](https://demo.sdkjdq.com/products/k0009)
+- [300Hz三相变频电源](https://demo.sdkjdq.com/products/k0010)
+- [1000Hz中频变频电源](https://demo.sdkjdq.com/products/k0011)
+- [60Hz转200Hz可编程交流电源](https://demo.sdkjdq.com/products/k0012)
+- [120Hz调压调频电源](https://demo.sdkjdq.com/products/k0013)
+- [50Hz转1000Hz军用变频电源](https://demo.sdkjdq.com/products/k0014)
+- [220V转380V可编程变频电源](https://demo.sdkjdq.com/products/k0015)
+- [220V转200VIGBT变频电源](https://demo.sdkjdq.com/products/k0016)
+- [三相440V周波转换器](https://demo.sdkjdq.com/products/k0017)
+- [15kVA程控变频电源](https://demo.sdkjdq.com/products/k0018)
+- [60Hz转200Hz船用变频电源](https://demo.sdkjdq.com/products/k0019)
+- [50Hz转100Hz变频电源柜](https://demo.sdkjdq.com/products/k0020)
+- [115V400Hz三相交流变频电源](https://demo.sdkjdq.com/products/k0021)
+- [三相440V频率转换器](https://demo.sdkjdq.com/products/k0022)
+- [三相400V交流变频电源](https://demo.sdkjdq.com/products/k0023)
+- [200Hz逆变变频电源](https://demo.sdkjdq.com/products/k0024)
+- [50Hz转100Hz中频变频电源](https://demo.sdkjdq.com/products/k0025)
+- [480V转380V变频电源装置](https://demo.sdkjdq.com/products/k0026)
+- [400Hz转200Hz调压调频电源](https://demo.sdkjdq.com/products/k0027)
+- [5kVA可编程交流电源](https://demo.sdkjdq.com/products/k0028)
+- [可调频调压小功率变频电源](https://demo.sdkjdq.com/products/k0029)
+- [2MW岸电电源](https://demo.sdkjdq.com/products/k0030)
+- [1000kVA飞机地面电源](https://demo.sdkjdq.com/products/k0031)
+
+全部 2999 个产品页见 [产品数据 JSON](https://demo.sdkjdq.com/data/products.json)。
+
+## 新闻页（部分示例）
+
+- [60Hz转50Hz的切换瞬间会不会冲击负载？实测数据说明](https://demo.sdkjdq.com/news/n0002)
+- [50Hz转400Hz在双频设备上怎么切换？操作步骤与注意事项](https://demo.sdkjdq.com/news/n0003)
+- [400Hz转50Hz对设备寿命的影响：长期运行观察记录](https://demo.sdkjdq.com/news/n0004)
+- [60Hz转400Hz需要多大容量？按铭牌电流反推的算法](https://demo.sdkjdq.com/news/n0005)
+- [50Hz转200Hz常见误接线与后果，附正确接线图说明](https://demo.sdkjdq.com/news/n0006)
+- [400Hz转60Hz的电压与频率耦合关系，一张表理清](https://demo.sdkjdq.com/news/n0007)
+- [50Hz/60Hz双频切换给进口设备供电，先确认这五项参数](https://demo.sdkjdq.com/news/n0008)
+- [45-65Hz连续可调改造项目怎么验收？必做的四项测试](https://demo.sdkjdq.com/news/n0009)
+- [45-500Hz宽频输出与变压器方案的优劣对比](https://demo.sdkjdq.com/news/n0010)
+- [0-1000Hz可调频输出端能不能接变频器？兼容性判断](https://demo.sdkjdq.com/news/n0011)
+- [0-2000Hz高频输出在老化线上连续运行的稳定性评估](https://demo.sdkjdq.com/news/n0012)
+- [1000Hz高频电源：切换前后的负载适应性对比](https://demo.sdkjdq.com/news/n0013)
+- [2000Hz超高频电源选型五问：容量、相数、精度、接口、环境](https://demo.sdkjdq.com/news/n0014)
+- [中频400Hz供电做出口配套，需要留多大余量](https://demo.sdkjdq.com/news/n0015)
+- [115V/400Hz航空供电的波形质量怎么看？三项关键指标](https://demo.sdkjdq.com/news/n0016)
+- [200V/60Hz日系设备供电能不能带电机类负载？实测与建议](https://demo.sdkjdq.com/news/n0017)
+- [230V/50Hz欧标设备供电改造的三种接线方案与适用条件](https://demo.sdkjdq.com/news/n0018)
+- [480V/60Hz美标设备供电：一次车间双频改造的完整记录](https://demo.sdkjdq.com/news/n0019)
+- [三相380V/50Hz转440V/60Hz频繁切换会不会损伤设备？](https://demo.sdkjdq.com/news/n0020)
+- [单相220V转三相380V与稳压器组合使用的先后顺序问题](https://demo.sdkjdq.com/news/n0021)
+- [220V转110V转换项目报价为什么能差一倍](https://demo.sdkjdq.com/news/n0022)
+- [三相四线制频率转换改造前后实测：频率切换时间与波形对比](https://demo.sdkjdq.com/news/n0023)
+- [变频变压一体输出的切换瞬间会不会冲击负载？实测数据说明](https://demo.sdkjdq.com/news/n0024)
+- [双频双压输出电源在双频设备上怎么切换？操作步骤与注意事项](https://demo.sdkjdq.com/news/n0025)
+- [50Hz转60Hz的切换瞬间会不会冲击负载？实测数据说明](https://demo.sdkjdq.com/news/n0026)
+- [60Hz转50Hz在双频设备上怎么切换？操作步骤与注意事项](https://demo.sdkjdq.com/news/n0027)
+- [50Hz转400Hz对设备寿命的影响：长期运行观察记录](https://demo.sdkjdq.com/news/n0028)
+- [400Hz转50Hz需要多大容量？按铭牌电流反推的算法](https://demo.sdkjdq.com/news/n0029)
+- [60Hz转400Hz常见误接线与后果，附正确接线图说明](https://demo.sdkjdq.com/news/n0030)
+- [50Hz转200Hz的电压与频率耦合关系，一张表理清](https://demo.sdkjdq.com/news/n0031)
+
+全部 2999 篇新闻见 [新闻数据 JSON](https://demo.sdkjdq.com/data/news.json)。
+
+## 地域索引
+
+- [广东](https://demo.sdkjdq.com/index/region/广东)
+- [江苏](https://demo.sdkjdq.com/index/region/江苏)
+- [合肥](https://demo.sdkjdq.com/index/region/合肥)
+- [青岛](https://demo.sdkjdq.com/index/region/青岛)
+- [佛山](https://demo.sdkjdq.com/index/region/佛山)
+- [重庆](https://demo.sdkjdq.com/index/region/重庆)
+- [黑龙江](https://demo.sdkjdq.com/index/region/黑龙江)
+- [山西](https://demo.sdkjdq.com/index/region/山西)
+- [浙江](https://demo.sdkjdq.com/index/region/浙江)
+- [天津](https://demo.sdkjdq.com/index/region/天津)
+- [苏州](https://demo.sdkjdq.com/index/region/苏州)
+- [海南](https://demo.sdkjdq.com/index/region/海南)
+- [新疆](https://demo.sdkjdq.com/index/region/新疆)
+- [大连](https://demo.sdkjdq.com/index/region/大连)
+- [西安](https://demo.sdkjdq.com/index/region/西安)
+- [成都](https://demo.sdkjdq.com/index/region/成都)
+- [温州](https://demo.sdkjdq.com/index/region/温州)
+- [北京](https://demo.sdkjdq.com/index/region/北京)
+- [四川](https://demo.sdkjdq.com/index/region/四川)
+- [郑州](https://demo.sdkjdq.com/index/region/郑州)
+- [沈阳](https://demo.sdkjdq.com/index/region/沈阳)
+- [福建](https://demo.sdkjdq.com/index/region/福建)
+- [石家庄](https://demo.sdkjdq.com/index/region/石家庄)
+- [河北](https://demo.sdkjdq.com/index/region/河北)
+- [山东](https://demo.sdkjdq.com/index/region/山东)
+- [辽宁](https://demo.sdkjdq.com/index/region/辽宁)
+- [无锡](https://demo.sdkjdq.com/index/region/无锡)
+- [长沙](https://demo.sdkjdq.com/index/region/长沙)
+- [江西](https://demo.sdkjdq.com/index/region/江西)
+- [深圳](https://demo.sdkjdq.com/index/region/深圳)
+- [甘肃](https://demo.sdkjdq.com/index/region/甘肃)
+- [潍坊](https://demo.sdkjdq.com/index/region/潍坊)
+- [杭州](https://demo.sdkjdq.com/index/region/杭州)
+- [河南](https://demo.sdkjdq.com/index/region/河南)
+- [贵州](https://demo.sdkjdq.com/index/region/贵州)
+- [宁波](https://demo.sdkjdq.com/index/region/宁波)
+- [吉林](https://demo.sdkjdq.com/index/region/吉林)
+- [湖南](https://demo.sdkjdq.com/index/region/湖南)
+- [云南](https://demo.sdkjdq.com/index/region/云南)
+- [广州](https://demo.sdkjdq.com/index/region/广州)
+- [济南](https://demo.sdkjdq.com/index/region/济南)
+- [烟台](https://demo.sdkjdq.com/index/region/烟台)
+- [厦门](https://demo.sdkjdq.com/index/region/厦门)
+- [上海](https://demo.sdkjdq.com/index/region/上海)
+- [陕西](https://demo.sdkjdq.com/index/region/陕西)
+- [广西](https://demo.sdkjdq.com/index/region/广西)
+- [内蒙古](https://demo.sdkjdq.com/index/region/内蒙古)
+- [武汉](https://demo.sdkjdq.com/index/region/武汉)
+- [淄博](https://demo.sdkjdq.com/index/region/淄博)
+- [湖北](https://demo.sdkjdq.com/index/region/湖北)
+- [安徽](https://demo.sdkjdq.com/index/region/安徽)
+- [东莞](https://demo.sdkjdq.com/index/region/东莞)
+
+## 数据与抓取入口
+
+- [站点数据 JSON](https://demo.sdkjdq.com/data/site.json)：公司信息、栏目、地域与索引结构
+- [产品数据 JSON](https://demo.sdkjdq.com/data/products.json)：全部产品页的 URL、标题、栏目、意图与地域
+- [新闻数据 JSON](https://demo.sdkjdq.com/data/news.json)：全部新闻页的 URL、标题、分类与主题
+- [全站索引](https://demo.sdkjdq.com/index)：每页 400 条自动分页，共 15 页
+- [sitemap 索引](https://demo.sdkjdq.com/sitemap-index.xml)：XML 站点地图
+- [robots.txt](https://demo.sdkjdq.com/robots.txt)：抓取规则
+
+## 抓取说明
+
+- 站点为纯静态页面，无登录与反爬限制，允许搜索引擎与 AI 抓取全文。
+- 产品页包含 Product + FAQPage 结构化数据，新闻页包含 NewsArticle 结构化数据。
+- 内容页 URL 稳定，不随更新变化；新增页面会在 sitemap 与数据索引中同步出现。
