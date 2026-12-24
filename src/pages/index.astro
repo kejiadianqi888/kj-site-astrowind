@@ -1,0 +1,246 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, METADATA, I18N } from 'astrowind:config';
+
+const metadata = {
+  title: '山东科嘉电气有限公司 - 变频电源 调频调压电源 稳频稳压电源',
+  ignoreTitleTemplate: true,
+  description:
+    '山东科嘉电气有限公司位于济南市章丘区，专业生产变频电源、调频调压电源、稳频稳压电源，提供 50Hz/60Hz 频率电压转换、进出口设备测试供电与精密稳压解决方案。电话/微信 15820090586。',
+};
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SITE?.name,
+    alternateName: '科嘉电气',
+    url: SITE?.site,
+    telephone: '15820090586',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '世纪大道1617号',
+      addressLocality: '济南市章丘区',
+      addressRegion: '山东省',
+      addressCountry: 'CN',
+    },
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <!-- Hero -->
+  <Hero
+    tagline="山东科嘉电气 · 济南章丘"
+    actions={[
+      { variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+      { text: '查看产品', href: '#products' },
+    ]}
+    image={{ src: '~/assets/images/kj-cabinet-line.jpg', alt: '科嘉电气变频电源设备车间' }}
+  >
+    <Fragment slot="title">
+      变频电源 · 调频调压电源<br class="hidden sm:block" />
+      <span class="text-accent dark:text-white">稳频稳压电源</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      为进出口设备、实验室与工厂产线提供 50Hz / 60Hz 频率电压转换与精密稳定供电。
+      <span class="block mt-2 text-base">按负载与使用场景选型，支持单相 / 三相、常规容量与非标定制。</span>
+    </Fragment>
+  </Hero>
+
+  <!-- 产品大类速览 -->
+  <SocialProof
+    id="highlights"
+    classes={{ container: '!pb-14 md:!pb-20' }}
+    items={[
+      { value: '50/60Hz', label: '频率双向转换', icon: 'tabler:arrows-exchange', color: 'text-sky-600' },
+      { value: '单/三相', label: '输入输出可选', icon: 'tabler:plug-connected', color: 'text-emerald-600' },
+      { value: '非标定制', label: '按工况设计', icon: 'tabler:adjustments', color: 'text-amber-600' },
+    ]}
+  />
+
+  <!-- 三大产品 -->
+  <Features
+    id="products"
+    tagline="产品中心"
+    title="三大产品系列"
+    subtitle="按需要解决的供电问题划分：频率不匹配用变频电源，频率与电压都要调用调频调压电源，电网波动影响设备用稳频稳压电源。"
+    columns={3}
+    items={[
+      {
+        title: '变频电源',
+        description:
+          '把市电 50Hz 转为 60Hz（或 60Hz 转 50Hz），输出纯净正弦波，用于出口设备测试、进口设备在国内运行、船舶与航空地面供电。',
+        icon: 'tabler:wave-sine',
+        callToAction: {
+          text: '了解变频电源',
+          href: '/products/variable-frequency-power-supply',
+          variant: 'link',
+        },
+      },
+      {
+        title: '调频调压电源',
+        description:
+          '频率与电压连续可调，一台设备覆盖 45–65Hz、0–300V 等宽范围输出，适合研发调试、产品老化与多国电网模拟。',
+        icon: 'tabler:adjustments-horizontal',
+        callToAction: {
+          text: '了解调频调压电源',
+          href: '/products/frequency-voltage-regulator',
+          variant: 'link',
+        },
+      },
+      {
+        title: '稳频稳压电源',
+        description:
+          '电网电压波动、频率漂移时保持输出稳定，保护精密仪器、检测设备与自动化产线，减少误动作与停机。',
+        icon: 'tabler:shield-check',
+        callToAction: {
+          text: '了解稳频稳压电源',
+          href: '/products/frequency-voltage-stabilizer',
+          variant: 'link',
+        },
+      },
+    ]}
+  />
+
+  <!-- 为什么需要 -->
+  <Content
+    isReversed
+    tagline="适用场景"
+    title="设备从国外进来，或产品要卖到国外，第一个卡住的就是电"
+    items={[
+      {
+        title: '进口设备在国内跑不起来',
+        description: '设备铭牌写 60Hz，国内电网是 50Hz，转速、时序、温控全部偏离，直接接市电有损坏风险。',
+      },
+      {
+        title: '出口产品出厂前要按目标国电网测试',
+        description: '美国 60Hz/120V、日本 50/60Hz 双制、欧洲 50Hz/230V，一台可调电源就能覆盖多国测试要求。',
+      },
+      {
+        title: '电网波动导致精密设备误动作',
+        description: '车间大型设备启停造成电压跌落与频率波动，稳频稳压电源隔离这些干扰，保证仪器读数可靠。',
+      },
+    ]}
+    image={{
+      src: '~/assets/images/kj-lab-test.jpg',
+      alt: '使用变频电源为测试仪器供电',
+      aspect: '4/3',
+    }}
+  >
+    <Fragment slot="content">
+      变频电源不是简单的变压器，它把市电整流后再逆变成设定频率与电压的纯净正弦波，波形失真小、频率精度高，
+      才能让设备按设计工况运行。选型时主要看三点：负载类型（阻性 / 感性 / 容性）、启动冲击电流、以及长期连续运行的散热条件。
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- 应用领域 -->
+  <Steps
+    id="applications"
+    title="这些行业在用"
+    subtitle="同一个供电问题，不同行业的关注点不一样，选型时我们会按现场工况确认。"
+    items={[
+      {
+        title: '进出口设备与外贸厂商',
+        description: '出口家电、电机、电动工具按目标国电网做型式试验与出厂检验；进口设备在国内产线复现原厂供电条件。',
+        icon: 'tabler:world',
+      },
+      {
+        title: '实验室与检测机构',
+        description: '计量、质检、第三方检测需要可溯源、可重复的电源条件，频率电压连续可调便于做边界测试。',
+        icon: 'tabler:microscope',
+      },
+      {
+        title: '工厂产线与老化房',
+        description: '产品老化、连续通电试验要求电源长时间稳定运行，具备过流、过温、短路保护。',
+        icon: 'tabler:building-factory-2',
+      },
+      {
+        title: '船舶、航空与军工配套',
+        description: '400Hz 中频供电、岸电转换等特殊频率需求，可按容量与接口定制。',
+        icon: 'tabler:plane-departure',
+      },
+    ]}
+    image={{
+      src: '~/assets/images/kj-cabinet-line.jpg',
+      alt: '车间内成排的变频电源设备',
+    }}
+  />
+
+  <!-- 选型 FAQ -->
+  <FAQs
+    id="faqs"
+    tagline="选型咨询"
+    title="选型时最常被问到的几个问题"
+    subtitle="更具体的问题直接打 15820090586，说明负载类型和功率，我们给配置建议。"
+    schema
+    items={[
+      {
+        title: '容量怎么选？按设备额定功率买够就行吗？',
+        description:
+          '不够。电机、压缩机这类感性负载启动电流可达额定的 3–7 倍，需要按启动冲击留余量；一般建议电源容量为负载额定功率的 1.5–3 倍，具体看负载类型与启动方式。',
+      },
+      {
+        title: '50Hz 设备能用 60Hz 电源吗？',
+        description:
+          '短时测试可以，长期运行要看设备。异步电机会随频率升高而转速上升，变压器与电感类负载在低频时励磁电流增大可能饱和，需要按设备铭牌与厂家要求确认。',
+      },
+      {
+        title: '输出是纯正弦波吗？对被测设备有影响吗？',
+        description:
+          '采用 SPWM 逆变加滤波输出正弦波，波形失真度低。对谐波敏感的设备（如精密仪器、医疗设备）建议选低失真型号并现场实测确认。',
+      },
+      {
+        title: '能做成三相输入、单相输出吗？',
+        description:
+          '可以。输入输出相数、电压等级、频率范围、面板形式、通讯接口（RS485 等）都可根据现场条件定制，下单前提供设备清单即可。',
+      },
+      {
+        title: '交期和售后怎么安排？',
+        description:
+          '常规容量有现货，非标定制按配置排产。整机质保与备件、远程指导、上门调试按合同约定，具体联系 15820090586 确认。',
+      },
+    ]}
+  />
+
+  <!-- 行动号召 -->
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+      { text: '查看全部产品', href: '/products' },
+    ]}
+  >
+    <Fragment slot="title">把负载和工况说清楚，选型一次到位</Fragment>
+
+    <Fragment slot="subtitle">
+      山东科嘉电气有限公司 · 济南市章丘区世纪大道1617号
+    </Fragment>
+  </CallToAction>
+</Layout>

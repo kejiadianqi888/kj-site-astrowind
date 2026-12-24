@@ -1,0 +1,54 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import keywords from '~/data/keywords.json';
+import { CATS, type Kw } from '~/lib/kj-content';
+
+export function getStaticPaths() {
+  return CATS.map((cat) => ({
+    params: { cat: cat.slug },
+    props: { cat, items: (keywords as Kw[]).filter((k) => k.cat === cat.slug) },
+  }));
+}
+
+const { cat, items } = Astro.props as { cat: (typeof CATS)[number]; items: Kw[] };
+
+const metadata = {
+  title: `${cat.name} - 产品中心 - 山东科嘉电气有限公司`,
+  description: `${cat.name}（${items.length} 个型号与规格）：${cat.intro}`.slice(0, 118),
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>
+      <a href="/products" class="hover:text-accent">产品中心</a><span class="px-1">/</span>
+      <span>{cat.name}</span>
+    </nav>
+
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">{cat.name}</h1>
+    <p class="mt-3 text-[15px] leading-8 text-gray-700 dark:text-slate-300">{cat.intro}</p>
+    <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">本栏目共 {items.length} 个产品页，按关键词逐页展开参数、选型与验收要点。</p>
+
+    <ul class="mt-6 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((k) => (
+          <li class="border-b border-dashed border-gray-100 py-1.5 dark:border-slate-800">
+            <a href={`/products/${k.s}`} class="text-gray-700 hover:text-accent dark:text-slate-300">{k.kw}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-10 border-t border-gray-200 pt-6 dark:border-slate-700">
+      <h2 class="text-base font-semibold text-gray-900 dark:text-white">其他产品栏目</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {
+          CATS.filter((c) => c.slug !== cat.slug).map((c) => (
+            <li><a href={`/products/category/${c.slug}`} class="text-accent">{c.name}</a></li>
+          ))
+        }
+      </ul>
+    </section>
+  </section>
+</PageLayout>

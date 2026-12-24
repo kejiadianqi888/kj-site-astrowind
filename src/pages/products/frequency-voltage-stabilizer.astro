@@ -1,0 +1,99 @@
+---
+import ProductPage from '~/components/kj/ProductPage.astro';
+
+const props = {
+  title: '稳频稳压电源',
+  tagline: '产品中心 / 稳频稳压电源',
+  intro:
+    '电网电压波动、频率漂移时保持输出稳定，为精密仪器、检测设备与自动化产线提供可靠供电，减少误动作与停机。',
+  image: '~/assets/images/kj-product-stab.jpg',
+  imageAlt: '科嘉电气稳频稳压电源整机',
+  highlights: [
+    {
+      title: '稳压精度高',
+      description: '输入电压在较大范围波动时，输出保持在设定值，仪器读数不受影响。',
+      icon: 'tabler:gauge',
+    },
+    {
+      title: '稳频输出',
+      description: '抑制电网频率漂移，对频率敏感的设备（如转速、计时类）保持稳定运行。',
+      icon: 'tabler:activity',
+    },
+    {
+      title: '隔离干扰',
+      description: '隔离车间大功率设备启停带来的电压跌落、尖峰与谐波干扰。',
+      icon: 'tabler:shield-half',
+    },
+    {
+      title: '快速响应',
+      description: '负载突变时快速补偿，避免电压暂降导致 PLC、伺服误报警。',
+      icon: 'tabler:bolt',
+    },
+    {
+      title: '三相分调',
+      description: '三相输入可分别调节，解决三相不平衡带来的电压偏差（选配）。',
+      icon: 'tabler:columns-3',
+    },
+    {
+      title: '长期免维护',
+      description: '无触点调压结构，无碳刷磨损，适合 24 小时连续运行的产线。',
+      icon: 'tabler:tool',
+    },
+  ],
+  specs: [
+    ['容量范围', '常规 1kVA – 300kVA，三相可并机扩容'],
+    ['输入电压', '单相 220V ±20% / 三相 380V ±20%（可放宽）'],
+    ['输出电压', '220V / 380V，稳压精度 ±1%–±2%'],
+    ['输出频率', '50Hz / 60Hz，频率稳定度 ≤ 0.5%'],
+    ['响应时间', '≤ 40ms（典型值，随容量变化）'],
+    ['波形失真', '不产生附加失真（无触点调压）'],
+    ['效率', '≥ 97%'],
+    ['保护', '过压、欠压、过流、过温、缺相、旁路切换'],
+    ['安装', '落地式机柜，可配旁路柜与配电柜'],
+  ],
+  application: [
+    {
+      title: '精密仪器与检测设备',
+      description: '光谱、色谱、影像类设备对电压敏感，稳压后读数更稳定。',
+      icon: 'tabler:microscope',
+    },
+    {
+      title: '自动化产线与 PLC 系统',
+      description: '避免大设备启停造成的电压暂降导致误报警、停机。',
+      icon: 'tabler:robot',
+    },
+    {
+      title: '医疗与实验室',
+      description: '为分析仪器、培养设备提供稳定供电条件。',
+      icon: 'tabler:heart-rate-monitor',
+    },
+    {
+      title: '偏远或电网薄弱区域',
+      description: '末端电压偏低、波动大的场合，稳定末端设备供电。',
+      icon: 'tabler:map-pin',
+    },
+  ],
+  faqs: [
+    {
+      title: '稳频稳压电源和 UPS 有什么区别？',
+      description:
+        'UPS 主要解决断电后的后备供电，靠电池支撑；稳频稳压电源解决的是电网电压频率波动与干扰，不带后备时间。两者可以配合使用。',
+    },
+    {
+      title: '和稳压器有什么不同？',
+      description:
+        '普通稳压器只稳电压；这里同时关注频率稳定与干扰隔离，并针对连续运行工况做器件与散热余量设计。',
+    },
+    {
+      title: '需要配旁路吗？',
+      description: '建议配。设备检修或故障时切到市电旁路，不影响生产；大容量场合可做手动或自动旁路柜。',
+    },
+    {
+      title: '能带感性负载启动吗？',
+      description: '可以，但电机类负载启动电流大，需按启动冲击校核容量，必要时选大一档。',
+    },
+  ],
+};
+---
+
+<ProductPage {...props} />

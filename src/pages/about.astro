@@ -1,0 +1,82 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: '关于我们 - 山东科嘉电气有限公司',
+  description:
+    '山东科嘉电气有限公司位于济南市章丘区世纪大道1617号，专注变频电源、调频调压电源、稳频稳压电源的研发与制造，为进出口设备、实验室与工业产线提供电源解决方案。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="关于我们"
+    actions={[{ variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' }]}
+  >
+    <Fragment slot="title">山东科嘉电气有限公司</Fragment>
+    <Fragment slot="subtitle">
+      专注变频电源、调频调压电源、稳频稳压电源，把“电”这件事做到可控、可重复。
+    </Fragment>
+  </Hero>
+
+  <Content
+    tagline="公司简介"
+    title="从一台电源开始，解决设备与电网不匹配的问题"
+    items={[
+      { title: '产品聚焦', description: '只做电源：变频、调频调压、稳频稳压三个系列，把一件事做深。' },
+      { title: '按工况选型', description: '先问负载类型、启动方式、使用环境，再给配置，避免买大了浪费、买小了带不动。' },
+      { title: '定制能力', description: '相数、电压等级、频率范围、面板、通讯接口、机柜形式均可按现场条件调整。' },
+    ]}
+    image={{ src: '~/assets/images/kj-cabinet-line.jpg', alt: '科嘉电气生产车间', aspect: '4/3' }}
+  >
+    <Fragment slot="content">
+      公司位于济南市章丘区世纪大道1617号，主要产品包括变频电源、调频调压电源、稳频稳压电源，
+      服务进出口设备厂商、检测机构、工厂产线与船舶航空配套等场景。
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <Features
+    tagline="我们的做法"
+    title="四个不变的原则"
+    columns={2}
+    items={[
+      {
+        title: '先确认工况再报价',
+        description: '同一功率的负载，电机和电阻对电源的要求完全不同，先确认再选型。',
+        icon: 'tabler:clipboard-check',
+      },
+      {
+        title: '参数写进确认单',
+        description: '容量、频率范围、波形失真、保护动作值，逐项写入选型确认单。',
+        icon: 'tabler:file-text',
+      },
+      {
+        title: '出厂前带载测试',
+        description: '每台整机按额定负载通电测试，输出参数记录随货提供。',
+        icon: 'tabler:test-pipe',
+      },
+      {
+        title: '交付后有人接电话',
+        description: '安装指导、参数调整、备件供应，交付不是结束。',
+        icon: 'tabler:phone-call',
+      },
+    ]}
+  />
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+      { text: '查看产品', href: '/products' },
+    ]}
+  >
+    <Fragment slot="title">有具体的设备清单？我们按清单给方案</Fragment>
+    <Fragment slot="subtitle">济南市章丘区世纪大道1617号</Fragment>
+  </CallToAction>
+</Layout>

@@ -1,0 +1,96 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import { Icon } from 'astro-icon/components';
+
+const metadata = {
+  title: '联系我们 - 山东科嘉电气有限公司',
+  description:
+    '山东科嘉电气有限公司联系方式：电话/微信 15820090586，地址济南市章丘区世纪大道1617号。变频电源、调频调压电源、稳频稳压电源选型与报价。',
+};
+
+const items = [
+  { icon: 'tabler:phone', label: '电话 / 微信', value: '15820090586', href: 'tel:15820090586' },
+  {
+    icon: 'tabler:map-pin',
+    label: '地址',
+    value: '山东省济南市章丘区世纪大道1617号',
+    href: 'https://uri.amap.com/marker?name=山东科嘉电气有限公司&address=济南市章丘区世纪大道1617号',
+  },
+  { icon: 'tabler:clock-hour-9', label: '工作时间', value: '周一至周六 8:30–17:30' },
+  { icon: 'tabler:building-factory-2', label: '主营产品', value: '变频电源 / 调频调压电源 / 稳频稳压电源' },
+];
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="联系我们"
+    actions={[
+      { variant: 'primary', text: '拨打电话 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+    ]}
+  >
+    <Fragment slot="title">说清楚负载，方案就有了</Fragment>
+    <Fragment slot="subtitle">
+      选型请告知：负载类型（电机 / 变压器 / 电阻 / 仪器）、额定功率、启动方式、输入配电条件与使用环境。电话或微信同号。
+    </Fragment>
+  </Hero>
+
+  <section class="mx-auto max-w-5xl px-4 pb-16 sm:px-6 md:pb-24">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        items.map((i) => (
+          <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-slate-700 dark:text-slate-200">
+                <Icon name={i.icon} class="h-5 w-5" />
+              </span>
+              <span class="text-sm font-medium text-gray-500 dark:text-slate-400">{i.label}</span>
+            </div>
+            {i.href ? (
+              <a
+                href={i.href}
+                target={i.href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener"
+                class="text-lg font-semibold text-gray-900 hover:text-accent dark:text-white"
+              >
+                {i.value}
+              </a>
+            ) : (
+              <p class="text-lg font-semibold text-gray-900 dark:text-white">{i.value}</p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-[220px_1fr] md:items-center rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
+      <div class="text-center">
+        <img
+          src="/images/wechat-qr.png"
+          alt="科嘉电气微信二维码 15820090586"
+          width="161"
+          height="161"
+          class="mx-auto h-40 w-40 rounded"
+          loading="lazy"
+        />
+        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-slate-300">微信扫码 · 微信同号</p>
+      </div>
+      <div class="text-sm leading-6 text-gray-600 dark:text-slate-300">
+        <p class="text-base font-semibold text-gray-900 dark:text-white">直接加微信，发参数更快</p>
+        <p class="mt-2">
+          把负载铭牌照片、输入电压与频率、需要的输出规格发过来，我们按实际工况给型号与功率段建议，避免选大浪费或选小带不动。
+        </p>
+        <p class="mt-2">
+          电话 / 微信：<a href="tel:15820090586" class="font-semibold text-accent">15820090586</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-sm text-gray-600 dark:border-slate-600 dark:bg-slate-800/50 dark:text-slate-300">
+      <p class="font-semibold text-gray-900 dark:text-white">本页说明</p>
+      <p class="mt-2">
+        演示站暂不提供在线表单提交（纯静态站点无后端）。如需在线询价表单，可接入第三方表单服务或企业微信客服组件，正式上线前确认。
+      </p>
+    </div>
+  </section>
+</Layout>

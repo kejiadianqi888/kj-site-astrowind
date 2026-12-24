@@ -1,0 +1,99 @@
+---
+import ProductPage from '~/components/kj/ProductPage.astro';
+
+const props = {
+  title: '变频电源',
+  tagline: '产品中心 / 变频电源',
+  intro:
+    '把市电 50Hz 转为 60Hz（或 60Hz 转 50Hz），输出稳定纯净的正弦波，用于出口设备测试、进口设备在国内运行、船舶与航空地面供电。',
+  image: '~/assets/images/kj-product-vfps.jpg',
+  imageAlt: '科嘉电气变频电源整机',
+  highlights: [
+    {
+      title: '50Hz / 60Hz 双向转换',
+      description: '一台设备完成两个频率方向的转换，输出频率精度高，切换不需要更换硬件。',
+      icon: 'tabler:arrows-exchange',
+    },
+    {
+      title: '纯净正弦波输出',
+      description: '整流 + SPWM 逆变 + 滤波，波形失真度低，适合电机、变压器、精密仪器等各类负载。',
+      icon: 'tabler:wave-sine',
+    },
+    {
+      title: '单相 / 三相可选',
+      description: '单进单出、三进单出、三进三出等组合按现场配电条件配置。',
+      icon: 'tabler:plug-connected',
+    },
+    {
+      title: '多重保护',
+      description: '过压、欠压、过流、过温、短路保护，异常时先报警再切断，保护被测设备。',
+      icon: 'tabler:shield-check',
+    },
+    {
+      title: '长期连续运行',
+      description: '按连续工况选型散热与器件余量，适合老化房、产线长时间通电测试。',
+      icon: 'tabler:clock-24',
+    },
+    {
+      title: '面板与接口可定制',
+      description: '指针表 / 数字显示、旋钮 / 按键、RS485 通讯、远程控制按需配置。',
+      icon: 'tabler:adjustments',
+    },
+  ],
+  specs: [
+    ['容量范围', '常规单机 1kVA – 200kVA，更大容量可并机或定制'],
+    ['输入', '单相 220V 或三相 380V，50Hz / 60Hz'],
+    ['输出频率', '50Hz / 60Hz 固定，或 45–65Hz 连续可调'],
+    ['输出电压', '0–300V（单相）/ 0–520V（三相）连续可调'],
+    ['波形失真', '≤ 3%（线性负载，常规型号）'],
+    ['频率稳定度', '≤ 0.01%'],
+    ['负载类型', '阻性、感性、容性，感性负载建议按启动电流留余量'],
+    ['冷却方式', '风冷（大容量可选强制风冷 / 水冷）'],
+    ['保护', '过压、欠压、过流、过温、短路、缺相'],
+  ],
+  application: [
+    {
+      title: '出口家电与电动工具测试',
+      description: '按目标国电网（60Hz/120V、50Hz/230V 等）做型式试验与出厂检验。',
+      icon: 'tabler:tools',
+    },
+    {
+      title: '进口设备国内运行',
+      description: '为铭牌 60Hz 的进口机床、检测设备复现原厂供电条件。',
+      icon: 'tabler:building-factory-2',
+    },
+    {
+      title: '船舶与航空地面供电',
+      description: '岸电转换、400Hz 中频地面电源可按容量与接口定制。',
+      icon: 'tabler:plane-departure',
+    },
+    {
+      title: '实验室与检测机构',
+      description: '可重复、可溯源的电源条件，便于做边界与耐久测试。',
+      icon: 'tabler:microscope',
+    },
+  ],
+  faqs: [
+    {
+      title: '变频电源和变频器是一回事吗？',
+      description:
+        '不是。变频器为调速而设计，输出为 PWM 脉冲，含较多谐波；变频电源追求的是纯净正弦波、稳定频率与电压，用来给设备提供“干净的电网”，两者用途不同。',
+    },
+    {
+      title: '容量怎么定？',
+      description:
+        '按负载额定功率的 1.5–3 倍选，电机、压缩机等感性负载按启动电流校核；多台设备同时使用按同时系数累加。',
+    },
+    {
+      title: '可以 60Hz 转 50Hz 吗？',
+      description: '可以，输入频率与输出频率都可设定，具体范围以选型确认单为准。',
+    },
+    {
+      title: '噪音大吗？',
+      description: '主要来自风扇与变压器，常规机型可放在设备间；对噪音敏感的场景可在选型时说明，采用低噪风扇与减振结构。',
+    },
+  ],
+};
+---
+
+<ProductPage {...props} />

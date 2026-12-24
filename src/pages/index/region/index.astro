@@ -1,0 +1,48 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import keywords from '~/data/keywords.json';
+import { type Kw } from '~/lib/kj-content';
+
+const kws = keywords as Kw[];
+const counts = new Map<string, number>();
+for (const k of kws) {
+  if (!k.rg) continue;
+  counts.set(k.rg, (counts.get(k.rg) ?? 0) + 1);
+}
+const regions = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+
+const metadata = {
+  title: `地域索引 - 山东科嘉电气有限公司`,
+  description: `按服务区域汇总的变频电源产品索引，覆盖 ${regions.length} 个省市地区，用于本地化选型与区域方案检索。`,
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>
+      <a href="/index" class="hover:text-accent">数据索引</a><span class="px-1">/</span>
+      <span>地域索引</span>
+    </nav>
+
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">地域索引（GEO）</h1>
+    <p class="mt-2 text-sm leading-7 text-gray-600 dark:text-slate-400">
+      共 {regions.length} 个服务区域、合计 {kws.filter((k) => k.rg).length} 个地域化产品页。点击区域可查看该地区对应的变频电源、调频调压电源与稳频稳压电源选型页。
+    </p>
+
+    <ul class="mt-6 grid gap-2 text-sm sm:grid-cols-3">
+      {
+        regions.map(([rg, n]) => (
+          <li class="flex items-baseline justify-between border-b border-dashed border-gray-100 py-1.5 dark:border-slate-800">
+            <a href={`/index/region/${rg}`} class="text-gray-700 hover:text-accent dark:text-slate-300">{rg}</a>
+            <span class="text-xs text-gray-400">{n} 页</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-10 text-sm text-gray-500 dark:text-slate-400">
+      山东科嘉电气有限公司 · 变频电源 / 调频调压电源 / 稳频稳压电源 · 济南市章丘区世纪大道1617号
+    </p>
+  </section>
+</PageLayout>

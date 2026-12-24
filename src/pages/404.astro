@@ -1,0 +1,27 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getHomePermalink } from '~/utils/permalinks';
+
+const title = `页面不存在（404）`;
+---
+
+<Layout metadata={{ title, robots: { index: false, follow: false } }}>
+  <section class="flex items-center h-full p-16">
+    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
+      <div class="max-w-xl text-center">
+        <h2 class="mb-8 font-bold text-9xl">
+          <span class="sr-only">错误</span>
+          <span class="text-primary">404</span>
+        </h2>
+        <p class="text-3xl font-semibold md:text-3xl">页面不存在或已被移动</p>
+        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
+          您访问的页面可能已删除或链接有误。可以返回首页，或直接电话 / 微信 15820090586 联系我们。
+        </p>
+        <div class="flex flex-col justify-center gap-3 sm:flex-row">
+          <a rel="noopener noreferrer" href={getHomePermalink()} class="btn btn-primary">返回首页</a>
+          <a rel="noopener noreferrer" href="/products" class="btn btn-secondary">查看产品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

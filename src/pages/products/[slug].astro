@@ -1,0 +1,145 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import keywords from '~/data/keywords.json';
+import { productContent, CAT_MAP, type Kw } from '~/lib/kj-content';
+
+export function getStaticPaths() {
+  return (keywords as Kw[]).map((k) => ({ params: { slug: k.s }, props: { k } }));
+}
+
+const { k } = Astro.props as { k: Kw };
+const c = productContent(k);
+const cat = c.cat;
+
+const siblings = (keywords as Kw[]).filter((x) => x.cat === k.cat && x.s !== k.s);
+const related = Array.from({ length: Math.min(8, siblings.length) }, (_, n) => siblings[(k.i * 7 + n * 13) % siblings.length]);
+
+const metadata = {
+  title: `${k.kw} - 山东科嘉电气有限公司`,
+  description: c.description,
+};
+
+const crumbs = [
+  { text: '首页', href: '/' },
+  { text: '产品中心', href: '/products' },
+  { text: cat.name, href: `/products/category/${cat.slug}` },
+  { text: k.kw },
+];
+
+const productJson = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: k.kw,
+  category: cat.name,
+  description: c.description,
+  brand: { '@type': 'Brand', name: '山东科嘉电气有限公司' },
+  manufacturer: { '@type': 'Organization', name: '山东科嘉电气有限公司' },
+  additionalProperty: c.params.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+};
+
+const faqJson = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<PageLayout metadata={metadata}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productJson)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJson)} is:inline />
+  </Fragment>
+
+  <section class="mx-auto max-w-4xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      {
+        crumbs.map((cr, idx) => (
+          <>
+            {idx > 0 && <span class="px-1">/</span>}
+            {cr.href ? <a href={cr.href} class="hover:text-accent">{cr.text}</a> : <span>{cr.text}</span>}
+          </>
+        ))
+      }
+    </nav>
+
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">{k.kw}</h1>
+    <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">
+      所属栏目：<a href={`/products/category/${cat.slug}`} class="text-accent">{cat.name}</a>
+      {k.type && <span class="ml-3">关键词类型：{k.type}</span>}
+      {k.intent && <span class="ml-3">搜索意图：{k.intent}</span>}
+    </p>
+
+    <p class="mt-5 text-base leading-8 text-gray-700 dark:text-slate-300">{c.brief}</p>
+
+    <div class="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm leading-7 text-gray-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+      山东科嘉电气有限公司 · 变频电源 / 调频调压电源 / 稳频稳压电源　咨询电话与微信：<a href="tel:15820090586" class="font-semibold text-accent">15820090586</a>　地址：济南市章丘区世纪大道1617号
+    </div>
+
+    {
+      c.sections.map((sec) => (
+        <section class="mt-8">
+          <h2 class="text-lg font-semibold text-gray-900 md:text-xl dark:text-white">{sec.h}</h2>
+          {sec.ps.map((p) => (
+            <p class="mt-3 text-[15px] leading-8 text-gray-700 dark:text-slate-300">{p}</p>
+          ))}
+          {sec.h === '三、技术参数' && (
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full border-collapse text-sm">
+                <tbody>
+                  {c.params.map(([kk, vv]) => (
+                    <tr class="border-b border-gray-200 dark:border-slate-700">
+                      <th class="w-40 py-2 pr-4 text-left align-top font-medium text-gray-600 dark:text-slate-400">{kk}</th>
+                      <td class="py-2 text-gray-900 dark:text-slate-200">{vv}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="mt-8">
+      <h2 class="text-lg font-semibold text-gray-900 md:text-xl dark:text-white">九、常见问题</h2>
+      {
+        c.faqs.map((f) => (
+          <div class="mt-4">
+            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Q：{f.q}</h3>
+            <p class="mt-2 text-[15px] leading-8 text-gray-700 dark:text-slate-300">A：{f.a}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-lg font-semibold text-gray-900 md:text-xl dark:text-white">十、选型结论</h2>
+      <p class="mt-3 text-[15px] leading-8 text-gray-700 dark:text-slate-300">{c.closing}</p>
+    </section>
+
+    {
+      related.length > 0 && (
+        <section class="mt-10 border-t border-gray-200 pt-6 dark:border-slate-700">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">同栏目相关产品</h2>
+          <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            {related.map((r) => (
+              <li>
+                <a href={`/products/${r.s}`} class="text-gray-700 hover:text-accent dark:text-slate-300">
+                  {r.kw}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-sm">
+            <a href={`/products/category/${cat.slug}`} class="text-accent">查看{cat.name}全部产品 →</a>
+          </p>
+        </section>
+      )
+    }
+  </section>
+</PageLayout>
+

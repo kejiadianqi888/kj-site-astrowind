@@ -1,0 +1,98 @@
+---
+import ProductPage from '~/components/kj/ProductPage.astro';
+
+const props = {
+  title: '调频调压电源',
+  tagline: '产品中心 / 调频调压电源',
+  intro:
+    '频率与电压连续可调，一台设备覆盖多国电网条件与宽范围测试需求，适合研发调试、产品老化与进出口认证测试。',
+  image: '~/assets/images/kj-product-freq.jpg',
+  imageAlt: '科嘉电气调频调压电源整机',
+  highlights: [
+    {
+      title: '频率连续可调',
+      description: '45–65Hz（可扩展至 400Hz）无级调节，模拟不同国家电网与特殊中频供电。',
+      icon: 'tabler:adjustments-horizontal',
+    },
+    {
+      title: '电压连续可调',
+      description: '输出从 0V 起调，可做欠压、过压、边界条件测试，不必外接调压器。',
+      icon: 'tabler:battery-charging',
+    },
+    {
+      title: '多国电网模拟',
+      description: '内置常用电压频率组合，一键切换 110V/60Hz、220V/50Hz、230V/50Hz 等。',
+      icon: 'tabler:world',
+    },
+    {
+      title: '稳频稳压',
+      description: '市电波动时输出不跟随波动，保证测试条件一致、数据可复现。',
+      icon: 'tabler:chart-line',
+    },
+    {
+      title: '可编程步骤',
+      description: '支持按时间设定升压、降压、变频序列，用于老化与循环试验（选配）。',
+      icon: 'tabler:list-numbers',
+    },
+    {
+      title: '数据接口',
+      description: 'RS485 / 以太网可选，接入实验室数据采集或产线 MES。',
+      icon: 'tabler:network',
+    },
+  ],
+  specs: [
+    ['容量范围', '常规 500VA – 100kVA'],
+    ['输入', '单相 220V 或三相 380V，50Hz'],
+    ['输出频率', '45–65Hz 连续可调（可扩展 400Hz）'],
+    ['输出电压', '0–300V（单相）/ 0–520V（三相）'],
+    ['频率分辨力', '0.1Hz'],
+    ['电压分辨力', '0.1V'],
+    ['显示', '数字显示电压 / 频率 / 电流 / 功率（可选指针表）'],
+    ['调节方式', '旋钮连续调节或按键设定（可编程型号支持序列）'],
+    ['保护', '过压、过流、过温、短路、缺相'],
+  ],
+  application: [
+    {
+      title: '研发与样机调试',
+      description: '快速改变电压频率，观察设备在不同电网条件下的表现。',
+      icon: 'tabler:bulb',
+    },
+    {
+      title: '出口认证测试',
+      description: '按目标市场电网条件做预测试，减少送检往返。',
+      icon: 'tabler:certificate',
+    },
+    {
+      title: '产品老化与循环试验',
+      description: '按设定序列循环升降压，长时间无人值守运行。',
+      icon: 'tabler:repeat',
+    },
+    {
+      title: '教学与实训',
+      description: '电力电子、电机拖动课程中模拟各种供电条件。',
+      icon: 'tabler:school',
+    },
+  ],
+  faqs: [
+    {
+      title: '和变频电源的区别是什么？',
+      description:
+        '变频电源输出固定 50Hz 或 60Hz，追求稳定；调频调压电源强调频率、电压都可连续调节，用来“制造”各种电网条件。',
+    },
+    {
+      title: '可以做到 400Hz 吗？',
+      description: '可以定制，航空、军工类 400Hz 中频电源按容量与波形要求单独设计。',
+    },
+    {
+      title: '调节是手动还是自动？',
+      description: '标准机型为手动旋钮/按键；需要按时间自动升降压、变频的选可编程型号。',
+    },
+    {
+      title: '能带电机类负载吗？',
+      description: '可以，但需按启动电流留余量，并在选型时说明负载类型与启动方式。',
+    },
+  ],
+};
+---
+
+<ProductPage {...props} />

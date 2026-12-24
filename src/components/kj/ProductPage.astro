@@ -1,0 +1,106 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+export interface Props {
+  title: string;
+  tagline: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  highlights: { title: string; description: string; icon: string }[];
+  specs: [string, string][];
+  application: { title: string; description: string; icon: string }[];
+  faqs: { title: string; description: string }[];
+}
+
+const { title, tagline, intro, image, imageAlt, highlights, specs, application, faqs } = Astro.props;
+
+const metadata = {
+  title: `${title} - 山东科嘉电气有限公司`,
+  description: intro,
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline={tagline}
+    actions={[
+      { variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+      { text: '返回产品总览', href: '/products' },
+    ]}
+    image={{ src: image, alt: imageAlt }}
+  >
+    <Fragment slot="title">{title}</Fragment>
+    <Fragment slot="subtitle">{intro}</Fragment>
+  </Hero>
+
+  <Features
+    columns={3}
+    tagline="核心特点"
+    title={`${title}能解决什么`}
+    items={highlights}
+  />
+
+  <Content
+    isReversed
+    tagline="技术参数"
+    title="常规配置与可定制项"
+    image={{ src: image, alt: imageAlt, aspect: '4/3' }}
+  >
+    <Fragment slot="content">
+      <p class="mb-4">
+        下表为常规配置范围，实际以选型确认单为准；容量、电压、频率范围、相数、面板与接口均可按现场条件定制。
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <tbody>
+            {
+              specs.map(([k, v]) => (
+                <tr class="border-b border-gray-200 dark:border-slate-700">
+                  <th class="text-left py-2 pr-4 font-medium text-gray-600 dark:text-slate-400 w-40 align-top">{k}</th>
+                  <td class="py-2 text-gray-900 dark:text-slate-200">{v}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-gray-500 dark:text-slate-400">
+        注：以上为常规范围，非标需求请提供负载类型、功率、启动方式与使用环境。
+      </p>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <Features
+    tagline="应用"
+    title="典型使用场景"
+    columns={2}
+    items={application}
+  />
+
+  <FAQs
+    tagline="常见问题"
+    title={`关于${title}的常见问题`}
+    items={faqs}
+    schema
+  />
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: '电话 / 微信 15820090586', href: 'tel:15820090586', icon: 'tabler:phone' },
+      { text: '查看其他产品', href: '/products' },
+    ]}
+  >
+    <Fragment slot="title">需要按工况选型？把设备清单发给我们</Fragment>
+    <Fragment slot="subtitle">山东科嘉电气有限公司 · 济南市章丘区世纪大道1617号</Fragment>
+  </CallToAction>
+</Layout>

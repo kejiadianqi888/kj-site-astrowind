@@ -1,0 +1,54 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import news from '~/data/news.json';
+import type { Nw } from '~/lib/kj-content';
+
+const PER = 60;
+const all = (news as Nw[]).slice().sort((a, b) => b.i - a.i);
+const totalPages = Math.ceil(all.length / PER);
+
+export function getStaticPaths() {
+  const total = Math.ceil((news as Nw[]).length / 60);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({
+    params: { page: String(i + 2) },
+    props: { page: i + 2 },
+  }));
+}
+
+const { page } = Astro.props as { page: number };
+const items = all.slice((page - 1) * PER, page * PER);
+
+const metadata = {
+  title: `新闻动态 第 ${page} 页 - 山东科嘉电气有限公司`,
+  description: `新闻动态第 ${page} 页，共 ${totalPages} 页，收录变频电源技术文章与行业观察。`,
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>
+      <a href="/news" class="hover:text-accent">新闻动态</a><span class="px-1">/</span>
+      <span>第 {page} 页</span>
+    </nav>
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">新闻动态 · 第 {page} 页</h1>
+
+    <ul class="mt-6 divide-y divide-gray-100 dark:divide-slate-800">
+      {
+        items.map((n) => (
+          <li class="py-3">
+            <a href={`/news/${n.s}`} class="text-[15px] font-medium text-gray-800 hover:text-accent dark:text-slate-200">{n.t}</a>
+            <span class="ml-2 text-xs text-gray-400 dark:text-slate-500">{n.cat}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <nav class="mt-8 flex flex-wrap gap-2 text-sm" aria-label="分页">
+      {page > 1 && <a href={page === 2 ? '/news' : `/news/page/${page - 1}`} class="rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">上一页</a>}
+      <span class="rounded border border-accent px-3 py-1 text-accent">{page}</span>
+      {page < totalPages && <a href={`/news/page/${page + 1}`} class="rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">下一页</a>}
+      <span class="px-2 py-1 text-gray-400">共 {totalPages} 页</span>
+    </nav>
+  </section>
+</PageLayout>

@@ -1,0 +1,63 @@
+site:
+  name: 山东科嘉电气有限公司
+  site: 'https://demo.sdkjdq.com'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: ''
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 山东科嘉电气有限公司 - 变频电源 调频调压电源 稳频稳压电源
+    template: '%s — 山东科嘉电气有限公司'
+  description: '山东科嘉电气有限公司专业生产变频电源、调频调压电源、稳频稳压电源，为进出口设备、实验室、工厂产线提供 50Hz/60Hz 频率电压转换与稳定供电解决方案。电话/微信 15820090586。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 山东科嘉电气有限公司
+    images:
+      - url: '~/assets/images/kj-cabinet-line.jpg'
+        width: 1881
+        height: 1254
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: true
+    postsPerPage: 8
+    post:
+      isEnabled: true
+      permalink: '/news/%slug%'
+      robots:
+        index: true
+    list:
+      isEnabled: true
+      pathname: 'news'
+      robots:
+        index: true
+    category:
+      isEnabled: false
+      pathname: 'category'
+      robots:
+        index: false
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 3
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only'

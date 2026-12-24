@@ -1,0 +1,80 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import keywords from '~/data/keywords.json';
+import { CAT_MAP, type Kw } from '~/lib/kj-content';
+
+const kws = keywords as Kw[];
+const byRegion = new Map<string, Kw[]>();
+for (const k of kws) {
+  if (!k.rg) continue;
+  const list = byRegion.get(k.rg) ?? [];
+  list.push(k);
+  byRegion.set(k.rg, list);
+}
+const regions = Array.from(byRegion.keys());
+
+export function getStaticPaths() {
+  return regions.map((rg) => ({ params: { rg }, props: { rg } }));
+}
+
+const { rg } = Astro.props as { rg: string };
+const items = byRegion.get(rg) ?? [];
+const regionKws = regions
+  .filter((r) => r !== rg)
+  .sort((a, b) => (byRegion.get(b)?.length ?? 0) - (byRegion.get(a)?.length ?? 0))
+  .slice(0, 20);
+
+const metadata = {
+  title: `${rg}变频电源厂家与选型索引 - 山东科嘉电气有限公司`,
+  description: `${rg}地区变频电源、调频调压电源、稳频稳压电源选型索引，共 ${items.length} 个产品页，可按频率、电压、容量与行业工况查找。`,
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>
+      <a href="/index" class="hover:text-accent">数据索引</a><span class="px-1">/</span>
+      <a href="/index/region" class="hover:text-accent">地域索引</a><span class="px-1">/</span>
+      <span>{rg}</span>
+    </nav>
+
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">{rg} · 变频电源产品索引</h1>
+    <p class="mt-2 text-sm leading-7 text-gray-600 dark:text-slate-400">
+      {rg}地区共 {items.length} 个产品页，覆盖变频电源、调频调压电源、稳频稳压电源及配套选型资料。设备在济南章丘生产，支持全国发货与远程调试指导，电话 / 微信 15820090586。
+    </p>
+
+    <ul class="mt-6 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+      {
+        items.map((k) => (
+          <li class="border-b border-dashed border-gray-100 py-1 dark:border-slate-800">
+            <a href={`/products/${k.s}`} class="text-gray-700 hover:text-accent dark:text-slate-300">{k.kw}</a>
+            <span class="ml-2 text-xs text-gray-400">{CAT_MAP[k.cat]?.name ?? k.cat}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">其他区域索引</h2>
+      <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+        {
+          regionKws.map((r) => (
+            <li>
+              <a href={`/index/region/${r}`} class="inline-block rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">
+                {r}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/index/region" class="inline-block rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">全部区域</a>
+        </li>
+      </ul>
+    </section>
+
+    <p class="mt-10 text-sm text-gray-500 dark:text-slate-400">
+      山东科嘉电气有限公司 · 变频电源 / 调频调压电源 / 稳频稳压电源 · 济南市章丘区世纪大道1617号
+    </p>
+  </section>
+</PageLayout>

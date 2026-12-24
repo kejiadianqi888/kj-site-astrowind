@@ -1,0 +1,62 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import news from '~/data/news.json';
+import type { Nw } from '~/lib/kj-content';
+
+const PER = 60;
+const all = (news as Nw[]).slice().sort((a, b) => b.i - a.i);
+const items = all.slice(0, PER);
+const totalPages = Math.ceil(all.length / PER);
+
+const cats = [
+  { name: '频率转换', slug: '频率转换' },
+  { name: '产品解析', slug: '产品解析' },
+  { name: '场景应用', slug: '场景应用' },
+  { name: '技术运维', slug: '技术运维' },
+  { name: '采购决策', slug: '采购决策' },
+  { name: '市场贸易', slug: '市场贸易' },
+  { name: '出口合规', slug: '出口合规' },
+];
+
+const metadata = {
+  title: '新闻动态 - 山东科嘉电气有限公司',
+  description: '变频电源技术文章与行业观察：频率转换实测、产品解析、场景应用、采购决策、出口合规，共 ' + all.length + ' 篇。',
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span><span>新闻动态</span>
+    </nav>
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">新闻动态</h1>
+    <p class="mt-3 text-[15px] leading-8 text-gray-700 dark:text-slate-300">
+      公司动态与电源选型、应用相关的技术文章。站内共收录 {all.length} 篇，按内容类型分为频率转换、产品解析、场景应用、技术运维、采购决策、市场贸易、出口合规七类。
+    </p>
+
+    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {cats.map((c) => <li><a href={`/news/category/${encodeURIComponent(c.slug)}`} class="text-accent">{c.name}</a></li>)}
+    </ul>
+
+    <ul class="mt-8 divide-y divide-gray-100 dark:divide-slate-800">
+      {
+        items.map((n) => (
+          <li class="py-3">
+            <a href={`/news/${n.s}`} class="text-[15px] font-medium text-gray-800 hover:text-accent dark:text-slate-200">{n.t}</a>
+            <span class="ml-2 text-xs text-gray-400 dark:text-slate-500">{n.cat}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <nav class="mt-8 flex flex-wrap gap-2 text-sm" aria-label="分页">
+      <span class="rounded border border-gray-200 px-3 py-1 text-gray-400 dark:border-slate-700">上一页</span>
+      <span class="rounded border border-accent px-3 py-1 text-accent">1</span>
+      {Array.from({ length: Math.min(9, totalPages - 1) }, (_, i) => i + 2).map((p) => (
+        <a href={`/news/page/${p}`} class="rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">{p}</a>
+      ))}
+      <a href="/news/page/2" class="rounded border border-gray-200 px-3 py-1 hover:border-accent hover:text-accent dark:border-slate-700">下一页</a>
+      <span class="px-2 py-1 text-gray-400">共 {totalPages} 页</span>
+    </nav>
+  </section>
+</PageLayout>

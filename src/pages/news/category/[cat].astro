@@ -1,0 +1,41 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import news from '~/data/news.json';
+import type { Nw } from '~/lib/kj-content';
+
+export function getStaticPaths() {
+  const cats = Array.from(new Set((news as Nw[]).map((n) => n.cat)));
+  return cats.map((cat) => ({ params: { cat }, props: { cat } }));
+}
+
+const { cat } = Astro.props as { cat: string };
+const items = (news as Nw[]).filter((n) => n.cat === cat).sort((a, b) => b.i - a.i);
+
+const metadata = {
+  title: `${cat} - 新闻动态 - 山东科嘉电气有限公司`,
+  description: `${cat}类技术文章共 ${items.length} 篇：变频电源频率转换、选型与运维实测内容。`.slice(0, 118),
+};
+---
+
+<PageLayout metadata={metadata}>
+  <section class="mx-auto max-w-5xl px-4 pt-6">
+    <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
+      <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>
+      <a href="/news" class="hover:text-accent">新闻动态</a><span class="px-1">/</span>
+      <span>{cat}</span>
+    </nav>
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-white">{cat}</h1>
+    <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">共 {items.length} 篇</p>
+
+    <ul class="mt-6 divide-y divide-gray-100 dark:divide-slate-800">
+      {
+        items.map((n) => (
+          <li class="py-3">
+            <a href={`/news/${n.s}`} class="text-[15px] font-medium text-gray-800 hover:text-accent dark:text-slate-200">{n.t}</a>
+            {n.topic && <span class="ml-2 text-xs text-gray-400 dark:text-slate-500">{n.topic}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</PageLayout>
