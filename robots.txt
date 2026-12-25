@@ -1,4 +1,96 @@
+# robots.txt — 山东科嘉电气有限公司 demo.sdkjdq.com
+# 允许全部搜索与 AI 抓取；内容为静态 HTML，无需登录。
+
 User-agent: *
+Allow: /
 Disallow:
+
+# --- 搜索引擎 ---
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# --- AI / LLM 抓取 ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: AI2Bot
+Allow: /
+
+User-agent: Timpibot
+Allow: /
+
+# --- 结构化入口 ---
+# llms.txt: https://demo.sdkjdq.com/llms.txt
+# llms-full.txt: https://demo.sdkjdq.com/llms-full.txt
+# 产品数据: https://demo.sdkjdq.com/data/products.json
+# 新闻数据: https://demo.sdkjdq.com/data/news.json
+# 站点数据: https://demo.sdkjdq.com/data/site.json
+
 
 Sitemap: https://demo.sdkjdq.com/sitemap-index.xml
