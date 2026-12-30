@@ -31,8 +31,10 @@ const crumbs = [
 const siteBase = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
 
 const day = 86400000;
-const datePublished = new Date(Date.UTC(2025, 0, 5) + k.i * day).toISOString().slice(0, 10);
-const dateModified = new Date(Date.UTC(2025, 0, 5) + k.i * day + 180 * day).toISOString().slice(0, 10);
+const pubOffset = (k.i * 3) % 660;
+const datePublished = new Date(Date.UTC(2025, 0, 5) + pubOffset * day).toISOString().slice(0, 10);
+const modOffset = Math.min(pubOffset + 8 + ((k.i * 7) % 60), 714);
+const dateModified = new Date(Date.UTC(2025, 0, 5) + modOffset * day).toISOString().slice(0, 10);
 
 const pv = (name: string) => c.params.find(([kk]) => kk === name)?.[1] || '';
 const takeaway = [

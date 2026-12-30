@@ -38,8 +38,10 @@ const metadata = {
 const siteBase = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
 
 const day = 86400000;
-const datePublished = new Date(Date.UTC(2025, 1, 1) + n.i * day).toISOString().slice(0, 10);
-const dateModified = new Date(Date.UTC(2025, 1, 1) + n.i * day + 120 * day).toISOString().slice(0, 10);
+const pubOffset = (n.i * 3) % 620;
+const datePublished = new Date(Date.UTC(2025, 1, 1) + pubOffset * day).toISOString().slice(0, 10);
+const modOffset = Math.min(pubOffset + 8 + ((n.i * 5) % 60), 687);
+const dateModified = new Date(Date.UTC(2025, 1, 1) + modOffset * day).toISOString().slice(0, 10);
 
 const firstSentence = (text: string) => {
   const m = /^[^。；]{12,90}[。；]/.exec(text || '');
