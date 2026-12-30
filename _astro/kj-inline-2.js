@@ -1,0 +1,1 @@
+var e=document.getElementById("kj-service-panel"),t=document.getElementById("kj-service-toggle");t?.addEventListener("click",()=>{let n=!e?.classList.contains("hidden");e?.classList.toggle("hidden",n),t.setAttribute("aria-expanded",String(!n))})
