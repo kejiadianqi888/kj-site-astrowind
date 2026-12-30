@@ -1,5 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import keywords from '~/data/keywords.json';
 import { type Kw } from '~/lib/kj-content';
 
@@ -12,12 +14,14 @@ for (const k of kws) {
 const regions = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
 
 const metadata = {
-  title: `地域索引 - 山东科嘉电气有限公司`,
-  description: `按服务区域汇总的变频电源产品索引，覆盖 ${regions.length} 个省市地区，用于本地化选型与区域方案检索。`,
+  title: `地域索引`,
+  description: `按服务区域汇总的变频电源产品索引，覆盖 ${regions.length} 个省市地区，提供本地化选型、区域供电条件与发货安装说明，包含变频电源、调频调压电源、稳频稳压电源及配套选型资料，电话/微信 15820090586。`,
 };
 ---
 
 <PageLayout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '数据索引', href: '/index' }, { text: '地域索引', href: '/index/region' }]} />
+  <ListSchema slot="head" name="地域索引 - 山东科嘉电气有限公司" description={metadata.description} url="/index/region" items={regions.slice(0, 100).map((r) => ({ name: `${r}变频电源选型索引`, url: `/index/region/${r}` }))} />
   <section class="mx-auto max-w-5xl px-4 pt-6">
     <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
       <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>

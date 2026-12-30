@@ -1,0 +1,52 @@
+---
+// 全站级结构化数据：Organization + WebSite（含 SearchAction）。
+// 由 PageLayout 注入到每个页面的 <head>，避免各页面重复维护。
+import { SITE } from 'astrowind:config';
+
+const base = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
+const orgId = `${base}/#organization`;
+const siteId = `${base}/#website`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: '山东科嘉电气有限公司',
+    alternateName: ['科嘉电气', '山东科嘉电气'],
+    url: `${base}/`,
+    telephone: '+86-15820090586',
+    description:
+      '山东科嘉电气有限公司位于济南市章丘区，专业生产变频电源、调频调压电源、稳频稳压电源，提供 50Hz/60Hz 频率电压转换、进出口设备测试供电与精密稳压解决方案。',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '世纪大道1617号',
+      addressLocality: '章丘区',
+      addressRegion: '山东省济南市',
+      addressCountry: 'CN',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+86-15820090586',
+        contactType: 'sales',
+        areaServed: 'CN',
+        availableLanguage: ['zh-CN'],
+      },
+    ],
+    knowsAbout: ['变频电源', '调频调压电源', '稳频稳压电源', '50Hz转60Hz', '60Hz转50Hz', '变频变压器'],
+    areaServed: { '@type': 'Country', name: '中国' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': siteId,
+    name: SITE?.name || '山东科嘉电气有限公司',
+    url: `${base}/`,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': orgId },
+  },
+];
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

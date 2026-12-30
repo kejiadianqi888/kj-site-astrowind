@@ -1,5 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import keywords from '~/data/keywords.json';
 import { CATS, type Kw } from '~/lib/kj-content';
 
@@ -13,12 +15,14 @@ export function getStaticPaths() {
 const { cat, items } = Astro.props as { cat: (typeof CATS)[number]; items: Kw[] };
 
 const metadata = {
-  title: `${cat.name} - 产品中心 - 山东科嘉电气有限公司`,
+  title: `${cat.name} - 产品中心`,
   description: `${cat.name}（${items.length} 个型号与规格）：${cat.intro}`.slice(0, 118),
 };
 ---
 
 <PageLayout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '产品中心', href: '/products' }, { text: cat.name, href: `/products/category/${cat.slug}` }]} />
+  <ListSchema slot="head" name={`${cat.name} - 产品中心`} description={metadata.description} url={`/products/category/${cat.slug}`} itemType="Product" items={items.slice(0, 100).map((k) => ({ name: k.kw, url: `/products/${k.s}` }))} />
   <section class="mx-auto max-w-5xl px-4 pt-6">
     <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
       <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>

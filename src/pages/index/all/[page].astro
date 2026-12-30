@@ -23,7 +23,7 @@ const { page } = Astro.props as { page: number };
 const slice = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
 const metadata = {
-  title: `全站数据索引 第 ${page} 页 - 山东科嘉电气有限公司`,
+  title: `全站数据索引 第 ${page} 页`,
   description: `站点全部内容页索引第 ${page} 页，共 ${totalPages} 页、${items.length} 个页面，涵盖产品页与新闻页。`,
 };
 ---

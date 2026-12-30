@@ -1,5 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import news from '~/data/news.json';
 import type { Nw } from '~/lib/kj-content';
 
@@ -12,12 +14,14 @@ const { cat } = Astro.props as { cat: string };
 const items = (news as Nw[]).filter((n) => n.cat === cat).sort((a, b) => b.i - a.i);
 
 const metadata = {
-  title: `${cat} - 新闻动态 - 山东科嘉电气有限公司`,
-  description: `${cat}类技术文章共 ${items.length} 篇：变频电源频率转换、选型与运维实测内容。`.slice(0, 118),
+  title: `${cat} - 新闻动态`,
+  description: `${cat}类变频电源技术文章共 ${items.length} 篇：覆盖 50Hz/60Hz 频率电压转换原理、设备选型参数、现场接线与验收、常见故障处理与出口供电合规，均由山东科嘉电气整理实测数据，供工程师与采购人员检索。`.slice(0, 118),
 };
 ---
 
 <PageLayout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '新闻动态', href: '/news' }, { text: cat, href: `/news/category/${cat}` }]} />
+  <ListSchema slot="head" name={`${cat} - 新闻动态`} description={metadata.description} url={`/news/category/${cat}`} itemType="NewsArticle" items={items.slice(0, 100).map((n) => ({ name: n.t, url: `/news/${n.s}` }))} />
   <section class="mx-auto max-w-5xl px-4 pt-6">
     <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
       <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>

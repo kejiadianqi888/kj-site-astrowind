@@ -1,0 +1,41 @@
+---
+// 输出 CollectionPage + ItemList JSON-LD，用于产品中心、新闻动态、栏目页、索引页等列表型页面。
+import { SITE } from 'astrowind:config';
+
+export interface Props {
+  name: string;
+  description: string;
+  url: string;
+  items: Array<{ name: string; url: string }>;
+  pageType?: 'CollectionPage' | 'WebPage';
+  itemType?: 'Product' | 'NewsArticle' | 'WebPage';
+}
+
+const { name, description, url, items, pageType = 'CollectionPage', itemType = 'WebPage' } = Astro.props;
+const base = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
+const abs = (u: string) => (/^https?:\/\//.test(u) ? u : `${base}${u.startsWith('/') ? '' : '/'}${u}`);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': pageType,
+  '@id': abs(url),
+  name,
+  description,
+  url: abs(url),
+  inLanguage: 'zh-CN',
+  isPartOf: { '@id': `${base}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      url: abs(it.url),
+    })),
+  },
+  ...(itemType === 'Product' ? { about: { '@type': 'Thing', name: '变频电源' } } : {}),
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

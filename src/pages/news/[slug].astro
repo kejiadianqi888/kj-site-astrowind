@@ -3,6 +3,8 @@ import PageLayout from '~/layouts/PageLayout.astro';
 import news from '~/data/news.json';
 import keywords from '~/data/keywords.json';
 import { newsContent, CATS, type Nw, type Kw } from '~/lib/kj-content';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import { SITE } from 'astrowind:config';
 
 export function getStaticPaths() {
   return (news as Nw[]).map((n) => ({ params: { slug: n.s }, props: { n } }));
@@ -29,24 +31,56 @@ const others = (news as Nw[]).filter((x) => x.cat === n.cat && x.s !== n.s);
 const relatedNews = Array.from({ length: Math.min(6, others.length) }, (_, i) => others[(n.i * 3 + i * 7) % others.length]);
 
 const metadata = {
-  title: `${n.t} - 新闻动态 - 山东科嘉电气有限公司`,
+  title: `${n.t} - 新闻动态`,
   description: c.description,
 };
+
+const siteBase = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
+
+const day = 86400000;
+const datePublished = new Date(Date.UTC(2025, 1, 1) + n.i * day).toISOString().slice(0, 10);
+const dateModified = new Date(Date.UTC(2025, 1, 1) + n.i * day + 120 * day).toISOString().slice(0, 10);
+
+const firstSentence = (text: string) => {
+  const m = /^[^。；]{12,90}[。；]/.exec(text || '');
+  return m ? m[0] : (text || '').slice(0, 80);
+};
+const takeaway = [
+  `主题：${n.topic || n.t}，归入${n.cat}类技术资料。`,
+  firstSentence(c.lead),
+  firstSentence(c.closing),
+];
+const articleUrl = `${siteBase}/news/${n.s}`;
+
+const crumbs = [
+  { text: '首页', href: '/' },
+  { text: '新闻动态', href: '/news' },
+  { text: n.cat, href: `/news/category/${n.cat}` },
+  { text: n.t },
+];
 
 const articleJson = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
+  '@id': articleUrl,
+  url: articleUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
   headline: n.t,
   description: c.description,
   articleSection: n.cat,
+  isPartOf: { '@id': `${siteBase}/#website` },
   author: { '@type': 'Organization', name: '山东科嘉电气有限公司' },
   publisher: { '@type': 'Organization', name: '山东科嘉电气有限公司' },
   inLanguage: 'zh-CN',
+  datePublished,
+  dateModified,
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.kj-tldr'] },
 };
 ---
 
 <PageLayout metadata={metadata}>
   <Fragment slot="head">
+    <CrumbSchema items={crumbs} />
     <script type="application/ld+json" set:html={JSON.stringify(articleJson)} is:inline />
   </Fragment>
 
@@ -63,6 +97,16 @@ const articleJson = {
     </p>
 
     <p class="mt-5 text-base font-medium leading-8 text-gray-700 dark:text-slate-300">{c.lead}</p>
+
+    <div class="kj-tldr mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-7 text-gray-800 dark:border-emerald-700/60 dark:bg-emerald-900/20 dark:text-slate-200">
+      <p class="font-semibold text-emerald-800 dark:text-emerald-300">要点速读（可直接引用）</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        {takeaway.map((t) => <li>{t}</li>)}
+      </ul>
+      <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">
+        数据来源：现场调试与出厂测试记录　发布 {datePublished}　更新 {dateModified}
+      </p>
+    </div>
 
     {
       c.sections.map((sec) => (

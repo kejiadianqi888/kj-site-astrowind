@@ -1,0 +1,30 @@
+---
+// 输出 BreadcrumbList JSON-LD。传入与页面可见面包屑一致的 items。
+import { SITE } from 'astrowind:config';
+
+export interface Props {
+  items: Array<{ text: string; href?: string }>;
+}
+
+const { items } = Astro.props;
+const base = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
+
+const abs = (href?: string) => {
+  if (!href) return undefined;
+  if (/^https?:\/\//.test(href)) return href;
+  return `${base}${href.startsWith('/') ? '' : '/'}${href}`;
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.text,
+    ...(abs(it.href) ? { item: abs(it.href) } : {}),
+  })),
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -4,6 +4,7 @@ import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 import Announcement from '~/components/widgets/Announcement.astro';
 import ServiceFloat from '~/components/kj/ServiceFloat.astro';
+import SiteSchema from '~/components/kj/SiteSchema.astro';
 
 import { headerData, footerData } from '~/navigation';
 
@@ -17,6 +18,7 @@ const { metadata } = Astro.props;
 ---
 
 <Layout metadata={metadata}>
+  <SiteSchema slot="head" />
   <slot name="head" slot="head" />
   {
     /*

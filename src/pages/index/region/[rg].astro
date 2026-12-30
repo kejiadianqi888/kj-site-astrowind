@@ -1,5 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import keywords from '~/data/keywords.json';
 import { CAT_MAP, type Kw } from '~/lib/kj-content';
 
@@ -14,7 +16,8 @@ for (const k of kws) {
 const regions = Array.from(byRegion.keys());
 
 export function getStaticPaths() {
-  return regions.map((rg) => ({ params: { rg }, props: { rg } }));
+  const rs = Array.from(new Set((keywords as Kw[]).filter((k) => k.rg).map((k) => k.rg as string)));
+  return rs.map((rg) => ({ params: { rg }, props: { rg } }));
 }
 
 const { rg } = Astro.props as { rg: string };
@@ -25,12 +28,14 @@ const regionKws = regions
   .slice(0, 20);
 
 const metadata = {
-  title: `${rg}变频电源厂家与选型索引 - 山东科嘉电气有限公司`,
+  title: `${rg}变频电源厂家与选型索引`,
   description: `${rg}地区变频电源、调频调压电源、稳频稳压电源选型索引，共 ${items.length} 个产品页，可按频率、电压、容量与行业工况查找。`,
 };
 ---
 
 <PageLayout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '数据索引', href: '/index' }, { text: '地域索引', href: '/index/region' }, { text: rg, href: `/index/region/${rg}` }]} />
+  <ListSchema slot="head" name={`${rg}变频电源厂家与选型索引`} description={metadata.description} url={`/index/region/${rg}`} itemType="Product" items={items.map((k) => ({ name: k.kw, url: `/products/${k.s}` }))} />
   <section class="mx-auto max-w-5xl px-4 pt-6">
     <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
       <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span>

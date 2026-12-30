@@ -49,7 +49,8 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    // 全站页面已超万级，按 5000 条/片分页输出 sitemap-N.xml，避免单文件过大不被抓取
+    sitemap({ entryLimit: 5000 }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

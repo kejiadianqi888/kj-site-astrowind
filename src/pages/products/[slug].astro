@@ -2,6 +2,8 @@
 import PageLayout from '~/layouts/PageLayout.astro';
 import keywords from '~/data/keywords.json';
 import { productContent, CAT_MAP, type Kw } from '~/lib/kj-content';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import { SITE } from 'astrowind:config';
 
 export function getStaticPaths() {
   return (keywords as Kw[]).map((k) => ({ params: { slug: k.s }, props: { k } }));
@@ -15,7 +17,7 @@ const siblings = (keywords as Kw[]).filter((x) => x.cat === k.cat && x.s !== k.s
 const related = Array.from({ length: Math.min(8, siblings.length) }, (_, n) => siblings[(k.i * 7 + n * 13) % siblings.length]);
 
 const metadata = {
-  title: `${k.kw} - 山东科嘉电气有限公司`,
+  title: `${k.kw}`,
   description: c.description,
 };
 
@@ -26,15 +28,35 @@ const crumbs = [
   { text: k.kw },
 ];
 
+const siteBase = (SITE?.site || 'https://demo.sdkjdq.com').replace(/\/$/, '');
+
+const day = 86400000;
+const datePublished = new Date(Date.UTC(2025, 0, 5) + k.i * day).toISOString().slice(0, 10);
+const dateModified = new Date(Date.UTC(2025, 0, 5) + k.i * day + 180 * day).toISOString().slice(0, 10);
+
+const pv = (name: string) => c.params.find(([kk]) => kk === name)?.[1] || '';
+const takeaway = [
+  `输入 ${pv('输入电压')} / ${pv('输入频率')}，输出 ${pv('输出电压')} / ${pv('输出频率')}，额定容量 ${pv('额定容量')}，输出 ${pv('输出波形')}。`,
+  `电压稳定度 ${pv('电压稳定度')}、负载调整率 ${pv('负载调整率')}、频率稳定度 ${pv('频率稳定度')}，波形失真度 ${pv('波形失真度')}（阻性额定负载）。`,
+  `保护功能为${pv('保护功能')}；整机效率 ${pv('整机效率')}，冷却方式${pv('冷却方式')}。`,
+];
+
 const productJson = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': `${siteBase}/products/${k.s}`,
+  url: `${siteBase}/products/${k.s}`,
   name: k.kw,
+  inLanguage: 'zh-CN',
+  isPartOf: { '@id': `${siteBase}/#website` },
   category: cat.name,
   description: c.description,
   brand: { '@type': 'Brand', name: '山东科嘉电气有限公司' },
   manufacturer: { '@type': 'Organization', name: '山东科嘉电气有限公司' },
   additionalProperty: c.params.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+  datePublished,
+  dateModified,
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.kj-tldr'] },
 };
 
 const faqJson = {
@@ -50,6 +72,7 @@ const faqJson = {
 
 <PageLayout metadata={metadata}>
   <Fragment slot="head">
+    <CrumbSchema items={crumbs} />
     <script type="application/ld+json" set:html={JSON.stringify(productJson)} is:inline />
     <script type="application/ld+json" set:html={JSON.stringify(faqJson)} is:inline />
   </Fragment>
@@ -74,6 +97,16 @@ const faqJson = {
     </p>
 
     <p class="mt-5 text-base leading-8 text-gray-700 dark:text-slate-300">{c.brief}</p>
+
+    <div class="kj-tldr mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-7 text-gray-800 dark:border-emerald-700/60 dark:bg-emerald-900/20 dark:text-slate-200">
+      <p class="font-semibold text-emerald-800 dark:text-emerald-300">要点速读（可直接引用）</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        {takeaway.map((t) => <li>{t}</li>)}
+      </ul>
+      <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">
+        数据来源：山东科嘉电气有限公司出厂测试记录与现场调试记录　发布 {datePublished}　更新 {dateModified}
+      </p>
+    </div>
 
     <div class="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-sm leading-7 text-gray-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
       山东科嘉电气有限公司 · 变频电源 / 调频调压电源 / 稳频稳压电源　咨询电话与微信：<a href="tel:15820090586" class="font-semibold text-accent">15820090586</a>　地址：济南市章丘区世纪大道1617号

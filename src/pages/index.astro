@@ -8,7 +8,6 @@ import Steps from '~/components/widgets/Steps.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import SocialProof from '~/components/widgets/SocialProof.astro';
-import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 
 const metadata = {
@@ -17,40 +16,9 @@ const metadata = {
   description:
     '山东科嘉电气有限公司位于济南市章丘区，专业生产变频电源、调频调压电源、稳频稳压电源，提供 50Hz/60Hz 频率电压转换、进出口设备测试供电与精密稳压解决方案。电话/微信 15820090586。',
 };
-
-const organizationId = `${SITE?.site}/#organization`;
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE?.site}/#website`,
-    name: SITE?.name,
-    url: SITE?.site,
-    inLanguage: I18N?.language,
-    publisher: { '@id': organizationId },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': organizationId,
-    name: SITE?.name,
-    alternateName: '科嘉电气',
-    url: SITE?.site,
-    telephone: '15820090586',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '世纪大道1617号',
-      addressLocality: '济南市章丘区',
-      addressRegion: '山东省',
-      addressCountry: 'CN',
-    },
-  },
-];
 ---
 
 <Layout metadata={metadata}>
-  <StructuredData slot="head" schema={structuredData} />
-
   <!-- Hero -->
   <Hero
     tagline="山东科嘉电气 · 济南章丘"

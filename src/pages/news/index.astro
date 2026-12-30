@@ -1,5 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import news from '~/data/news.json';
 import type { Nw } from '~/lib/kj-content';
 
@@ -19,12 +21,17 @@ const cats = [
 ];
 
 const metadata = {
-  title: '新闻动态 - 山东科嘉电气有限公司',
-  description: '变频电源技术文章与行业观察：频率转换实测、产品解析、场景应用、采购决策、出口合规，共 ' + all.length + ' 篇。',
+  title: '新闻动态',
+  description:
+    '变频电源技术文章与行业观察：50Hz/60Hz 频率转换实测、产品解析、场景应用、采购决策与出口合规，共 ' +
+    all.length +
+    ' 篇原创长文，含选型参数、接线验收与常见故障处理，供工程与采购人员检索参考。',
 };
 ---
 
 <PageLayout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '新闻动态', href: '/news' }]} />
+  <ListSchema slot="head" name="新闻动态 - 山东科嘉电气有限公司" description={metadata.description} url="/news" itemType="NewsArticle" items={items.map((n) => ({ name: n.t, url: `/news/${n.s}` }))} />
   <section class="mx-auto max-w-5xl px-4 pt-6">
     <nav aria-label="面包屑" class="text-xs text-gray-500 dark:text-slate-400">
       <a href="/" class="hover:text-accent">首页</a><span class="px-1">/</span><span>新闻动态</span>

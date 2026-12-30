@@ -58,6 +58,7 @@ export const footerData = {
         { text: '新闻数据 JSON', href: getPermalink('/data/news.json') },
         { text: '站点数据 JSON', href: getPermalink('/data/site.json') },
         { text: 'llms.txt', href: getPermalink('/llms.txt') },
+        { text: 'llms-full.txt 全量清单', href: getPermalink('/llms-full.txt') },
         { text: 'sitemap 索引', href: getPermalink('/sitemap-index.xml') },
         { text: 'robots.txt', href: getPermalink('/robots.txt') },
       ],

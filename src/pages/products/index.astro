@@ -1,5 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import CrumbSchema from '~/components/kj/CrumbSchema.astro';
+import ListSchema from '~/components/kj/ListSchema.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Image from '~/components/common/Image.astro';
@@ -46,6 +48,8 @@ const products = [
 ---
 
 <Layout metadata={metadata}>
+  <CrumbSchema slot="head" items={[{ text: '首页', href: '/' }, { text: '产品中心', href: '/products' }]} />
+  <ListSchema slot="head" name="产品中心 - 变频电源 调频调压电源 稳频稳压电源" description={metadata.description} url="/products" itemType="Product" items={latest.map((k) => ({ name: k.kw, url: `/products/${k.s}` }))} />
   <Hero
     tagline="产品中心"
     actions={[
