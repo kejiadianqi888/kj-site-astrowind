@@ -91,3 +91,6 @@ Allow: /
 # 产品数据: https://demo.sdkjdq.com/data/products.json
 # 新闻数据: https://demo.sdkjdq.com/data/news.json
 # 站点数据: https://demo.sdkjdq.com/data/site.json
+
+
+Sitemap: https://demo.sdkjdq.com/sitemap-index.xml
