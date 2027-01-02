@@ -2,7 +2,7 @@
 
 > 变频电源、调频调压电源、稳频稳压电源制造商。覆盖 50Hz/60Hz 频率电压转换、400Hz 中频电源、岸电电源、程控可编程电源、单相与三相变频电源、大功率非标定制。公司位于济南市章丘区世纪大道1617号，电话 / 微信 15820090586。
 
-本站共 10999 个产品页、10999 篇技术新闻，全部为静态 HTML，可按 URL 直接抓取；结构化数据见 JSON 接口。
+本站共 10999 个产品页、20999 篇技术新闻，全部为静态 HTML，可按 URL 直接抓取；结构化数据见 JSON 接口。
 
 ## 核心页面
 
@@ -96,7 +96,7 @@
 - [60Hz转400Hz常见误接线与后果，附正确接线图说明](https://demo.sdkjdq.com/news/n0030)
 - [50Hz转200Hz的电压与频率耦合关系，一张表理清](https://demo.sdkjdq.com/news/n0031)
 
-全部 10999 篇新闻见 [新闻数据 JSON](https://demo.sdkjdq.com/data/news.json)。
+全部 20999 篇新闻见 [新闻数据 JSON](https://demo.sdkjdq.com/data/news.json)。
 
 ## 地域索引
 
@@ -158,7 +158,7 @@
 - [站点数据 JSON](https://demo.sdkjdq.com/data/site.json)：公司信息、栏目、地域与索引结构
 - [产品数据 JSON](https://demo.sdkjdq.com/data/products.json)：全部产品页的 URL、标题、栏目、意图与地域
 - [新闻数据 JSON](https://demo.sdkjdq.com/data/news.json)：全部新闻页的 URL、标题、分类与主题
-- [全站索引](https://demo.sdkjdq.com/index)：每页 400 条自动分页，共 55 页
+- [全站索引](https://demo.sdkjdq.com/index)：每页 400 条自动分页，共 80 页
 - [sitemap 索引](https://demo.sdkjdq.com/sitemap-index.xml)：XML 站点地图
 - [robots.txt](https://demo.sdkjdq.com/robots.txt)：抓取规则
 
